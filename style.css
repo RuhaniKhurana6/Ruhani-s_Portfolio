@@ -1,0 +1,699 @@
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ---------- Light and dark colours: change a value here and it changes everywhere ---------- */
+:root {
+  color-scheme: light;
+  --bg: #fff;
+  --ink: #000;
+  --ink-soft: #1f1d1e;
+  --shade: #0001;           /* shadows on the shelves */
+  --ink-flip: invert(0);    /* the inky lettering is drawn black... */
+  --plastic: none;          /* CD cases */
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0c0c0e;
+  --ink: #f4f4f4;
+  --ink-soft: #e2e0e1;
+  --shade: #ffffff14;
+  --ink-flip: invert(0.96); /* ...and flipped to near-white here */
+  --plastic: invert(0.86);
+}
+
+html, body { transition: background-color 0.35s, color 0.35s; }
+html { background: var(--bg); }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", Helvetica, Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+.defs { position: absolute; width: 0; height: 0; }
+
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ---------- Photo background (ends just above the big name) ---------- */
+.story {
+  position: relative;
+  isolation: isolate;
+  z-index: 1; /* lets the clock be dragged over the big name too */
+  padding-bottom: 22vh;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.28; /* higher = stronger photo */
+  -webkit-mask: linear-gradient(#000 calc(100% - 22vh), transparent);
+  mask: linear-gradient(#000 calc(100% - 22vh), transparent);
+}
+
+/* One screen tall and pinned; filled with the colours of the wall in the photo */
+.backdrop-view {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(#e2d1b6, #e5d8c2 25%, #e7dcca 50%, #e6dbc9 75%, #e4d6c5);
+}
+
+/* Whole photo at screen height on the right; its left edge melts into the wall */
+.backdrop img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  width: auto;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 35%);
+  mask: linear-gradient(90deg, transparent, #000 35%);
+}
+
+/* ---------- Cover: quote ---------- */
+.cover { padding: 3.5vh 9.5vw 0; }
+
+/* Centred, with lines of matching length and even word spacing */
+.cover-quote {
+  color: var(--ink-soft);
+  max-width: 72vw; /* room for two even lines */
+  margin-inline: auto;
+  font-size: max(10.5px, 0.8vw);
+  line-height: 1.8;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (max-width: 700px) {
+  .cover-quote { max-width: none; font-size: 11px; letter-spacing: 0.08em; }
+}
+
+/* ---------- Menu under the quote ---------- */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.menu {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  width: min(100%, 50vw);
+  margin: 2.6vh auto 0;
+  font-size: max(15px, 1.15vw);
+  letter-spacing: -0.02em;
+}
+.menu a { padding: 0.4em 0; color: var(--ink); text-decoration: none; opacity: 0.55; transition: opacity 0.2s; }
+
+/* Brackets sit around Work, and move to whichever option is pointed at */
+.menu a::before, .menu a::after { opacity: 0; transition: opacity 0.2s; }
+.menu a::before { content: "("; margin-right: 0.55em; }
+.menu a::after { content: ")"; margin-left: 0.55em; }
+.menu a:is(:hover, :focus-visible), .menu:not(:has(a:is(:hover, :focus-visible))) .is-current { opacity: 1; }
+.menu a:is(:hover, :focus-visible)::before, .menu a:is(:hover, :focus-visible)::after,
+.menu:not(:has(a:is(:hover, :focus-visible))) .is-current::before,
+.menu:not(:has(a:is(:hover, :focus-visible))) .is-current::after { opacity: 1; }
+.menu a:focus-visible { outline: 1.5px solid var(--ink); outline-offset: 3px; }
+
+@media (max-width: 700px) {
+  .menu { width: 100%; font-size: 14px; }
+  .menu a::before { margin-right: 0.25em; }
+  .menu a::after { margin-left: 0.25em; }
+}
+
+/* ---------- Intro ---------- */
+/* At least one screen tall, so the icon column always has room */
+.first-page { min-height: 100vh; display: flex; flex-direction: column; }
+
+.hero {
+  flex: 1;
+  /* Bottom padding lifts the name a little above centre; left padding sets how far right it starts */
+  padding: 0 4vw 12vh 14vw;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+}
+
+.hero-heading {
+  font-size: min(9.5vw, 18vh);
+  margin-left: -0.04em; /* lines the "i" up with the tagline */
+  white-space: nowrap;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.06em;
+  filter: url(#ink-grainy) var(--ink-flip);
+}
+
+.tagline {
+  margin-top: 0.9em;
+  font-size: max(15px, 1.25vw);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.045em;
+}
+
+/* Phones: heading fills more of the width */
+@media (max-width: 700px) {
+  .hero-heading { font-size: 12.5vw; margin-left: 0; }
+}
+
+/* ---------- Profile links: a column of icons down the left side ---------- */
+.hero { --size: max(min(76px, 11.5vh, 6vw), min(8.2vh, 5vw)); } /* icon size, also used to place the clock */
+
+.links {
+  position: absolute;
+  z-index: 3;
+  top: 2.5vh;
+  left: 1.6vw;
+  height: 95vh; /* spread over the full first screen */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.links a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  color: var(--ink);
+  transition: background 0.2s, color 0.2s;
+}
+
+.links svg { width: 56%; height: 56%; fill: currentColor; }
+
+/* Name slides out next to the icon */
+.links a::after {
+  content: attr(data-name);
+  position: absolute;
+  left: calc(100% + 0.5rem);
+  font-size: 0.9rem;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+
+.links a:hover, .links a:focus-visible { background: var(--ink); color: var(--bg); }
+.links a:hover::after, .links a:focus-visible::after { opacity: 1; transform: none; }
+.links a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* Clock, level with the LinkedIn icon (second of seven) */
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("fonts/instrument-serif-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+
+.today {
+  position: absolute;
+  z-index: 5;
+  left: calc(1.6vw + var(--size) + 0.8rem);
+  top: calc(2.5vh + var(--size) / 2 + (95vh - var(--size)) / 6);
+  transform: translateY(-50%);
+  text-align: left;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+  cursor: grab;
+  touch-action: none; /* a finger moves the clock, not the page */
+  user-select: none;
+  -webkit-user-select: none;
+}
+.today:focus-visible { outline: 1.5px dashed var(--ink); outline-offset: 8px; }
+
+/* Once dragged, script.js sets left and top */
+.today.is-moved { position: absolute; margin: 0; transform: none; }
+.today.is-dragging { cursor: grabbing; }
+
+.today > span { display: block; }
+
+.clock-time {
+  font: italic 400 max(32px, 3.3vw) / 0.95 "Instrument Serif", Georgia, serif;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums;
+}
+.clock-colon { margin: 0 0.04em; animation: tick 2s ease-in-out infinite; }
+.clock-period { margin-left: 0.18em; font-size: 0.5em; letter-spacing: 0; }
+
+.clock-date {
+  margin-top: 0.5em;
+  font-size: max(10px, 0.72vw);
+  letter-spacing: 0.2em;
+}
+
+@keyframes tick { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .clock-colon { animation: none; } }
+
+/* Makes way for the "LinkedIn" label */
+.links:has(a[data-name="LinkedIn"]:is(:hover, :focus-visible)) + .today:not(.is-moved) { opacity: 0 !important; }
+
+/* No spare room at the side on phones, so the icons sit in a row under the tagline */
+@media (max-width: 700px) {
+  .hero { --size: 44px; padding: 0 4vw 16vh; align-items: center; text-align: center; }
+  .links { position: relative; top: 0; left: 0; height: auto; flex-direction: row; margin-top: 0.6rem; }
+  .links { flex-wrap: wrap; justify-content: center; }
+  .links a::after { display: none; }
+  .today:not(.is-moved) { position: static; margin-top: 0.7rem; transform: none; text-align: center; }
+}
+
+/* ---------- About me: cut-out objects around the text ---------- */
+/* Second screen, on its own */
+.about-page { min-height: 100vh; display: flex; align-items: center; }
+
+.about {
+  /* Fills the space left of the person in the background photo (whose size follows
+     the screen height). Everything below is a share of this width. */
+  --w: max(500px, min(93vw - 63vh, 150vh));
+  position: relative;
+  width: var(--w);
+  min-height: calc(var(--w) * 0.49);
+  margin-left: 4.5vw;
+  padding: calc(var(--w) * 0.212) 0 0 calc(var(--w) * 0.41);
+}
+
+.about img { position: absolute; height: auto; }
+.about-keys { left: 0; top: 0; width: 52.4%; }
+.about-pin { left: 27%; top: calc(var(--w) * 0.222); width: 11.4%; }
+.about-hats { right: 3%; top: 0; width: 30%; }
+
+.about-text { position: relative; font-size: max(13px, min(1.02vw, 2.1vh)); line-height: 1.42; letter-spacing: -0.025em; }
+.about-text h2 { font-size: 1.65em; font-weight: 400; letter-spacing: -0.045em; line-height: 1.2; }
+.about-text p { margin-top: 0.7em; }
+
+@media (max-width: 700px) {
+  .about { --w: 90vw; margin: 6vh auto; padding: 0; min-height: 0; }
+  .about-text { font-size: 15px; line-height: 1.42; }
+  .about-text p { margin-top: 1em; }
+  .about .about-keys { position: static; width: 100%; }
+  .about .about-pin { left: auto; right: 2%; top: calc(var(--w) * 0.5); width: 30%; }
+  .about .about-hats { position: static; display: block; width: 78%; margin: 1rem auto; }
+}
+
+/* ---------- Light / dark switch ---------- */
+.theme-toggle {
+  position: fixed;
+  top: 2.5vh;
+  right: 1.6vw;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: max(58px, 3.6vw);
+  height: max(58px, 3.6vw);
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+  transition: background 0.2s, color 0.2s;
+}
+.theme-toggle:hover { background: var(--ink); color: var(--bg); }
+.theme-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.theme-toggle svg { width: 46%; height: 46%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Shows the mode you would switch to */
+.theme-toggle .sun, [data-theme="dark"] .theme-toggle .moon { display: none; }
+[data-theme="dark"] .theme-toggle .sun { display: block; }
+
+@media (max-width: 700px) {
+  .theme-toggle { position: absolute; top: 10px; right: 4vw; width: 50px; height: 50px; }
+  .cover { padding: 68px 4vw 0; }
+}
+
+/* ---------- Journey and projects: CDs in clear cases, standing on shelves ---------- */
+.shelf {
+  position: relative;
+  margin-bottom: 3vw;
+  padding: 24vh 8vw 0;
+  display: grid;
+  grid-template-columns: repeat(3, 24vw);
+  justify-content: center;
+  gap: 6vw;
+  align-items: end;
+  background: linear-gradient(var(--shade), transparent 45%, transparent 75%, var(--shade));
+}
+
+/* Five CDs: three, then two centred below, with room for them to lift */
+.shelf--first {
+  display: flex;
+  flex-wrap: wrap;
+  gap: max(26vh, 11rem) 6vw;
+  padding: 23vh 4vw 0;
+  background: linear-gradient(transparent 70%, var(--shade));
+}
+
+.shelf-title {
+  position: absolute;
+  top: 3vh;
+  left: 4vw;
+  color: var(--ink);
+  font-size: 4.4vw;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.055em;
+  filter: url(#ink-title) var(--ink-flip);
+}
+
+.shelf--first .card { width: 24vw; }
+
+.card { --ease: cubic-bezier(0.2, 0.8, 0.2, 1); position: relative; }
+
+.case {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 493 / 437;
+  transition: transform 0.7s var(--ease);
+}
+
+.case-body { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.case-body, .case-hub { filter: var(--plastic); }
+
+.case-hub {
+  position: absolute;
+  left: 41.2%;
+  top: 37.6%;
+  width: 21.9%;
+  aspect-ratio: 1;
+  transition: opacity 0.4s;
+}
+
+.disc {
+  position: absolute;
+  left: 10.75%;
+  top: 3.3%;
+  width: 82.76%;
+  aspect-ratio: 1;
+  transition: transform 0.8s var(--ease);
+}
+
+/* Round disc with a hole in the middle */
+.disc-art {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  -webkit-mask: radial-gradient(circle closest-side, transparent 25%, #000 25.6%);
+  mask: radial-gradient(circle closest-side, transparent 25%, #000 25.6%);
+}
+.disc-art > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Hidden behind the case until it lifts */
+.card-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5.6rem;
+  padding: 0.7rem 0.5rem 0;
+  letter-spacing: -0.035em;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.card-info ul { display: flex; gap: 0.8rem; margin-top: 0.6rem; list-style: none; }
+.card-info li { padding: 0.25rem 0.8rem; border: 1px solid var(--ink); border-radius: 99px; font-size: 0.8rem; }
+
+/* Covers the whole CD, so a click anywhere on it opens its photos */
+.card-open { position: absolute; inset: 0; z-index: 2; border: 0; border-radius: 6px; background: none; }
+.card-open:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+
+@media (hover: hover) {
+  .card:hover .case { transform: translateY(-5.6rem); }
+  .card:hover .disc { transform: translateY(-24%) rotate(-30deg); }
+  .card:hover .case-hub { opacity: 0; }
+  .card:hover .card-info { opacity: 1; }
+}
+
+/* Touch screens have no hover, so captions sit under each case */
+@media (hover: none) {
+  .card-info { position: static; opacity: 1; }
+}
+
+@media (max-width: 700px) {
+  .shelf, .shelf--first { grid-template-columns: 1fr; gap: 14vh; padding-inline: 10vw; }
+  .shelf--first { row-gap: 14vh; }
+  .shelf--first .card { width: 80vw; }
+  .shelf-title { left: 6vw; font-size: 11vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case, .disc, .case-hub, .card-info { transition: none; }
+}
+
+/* ---------- Education ---------- */
+.education {
+  display: grid;
+  grid-template-columns: 24vw 8vw 1fr;
+  gap: 3vw;
+  padding: 12vh 4vw 6vh;
+  letter-spacing: -0.035em;
+}
+
+.education h2 {
+  font-size: 3.5vw;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.education-logos { display: flex; gap: 1.4vw; margin-top: 3vw; }
+
+/* White tiles in both modes, so the logos keep their real colours */
+.education-logos a {
+  display: grid;
+  place-items: center;
+  height: max(88px, 6vw);
+  padding: 6px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 1px 8px #0002;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.education-logos a:hover { transform: translateY(-5px); }
+.education-logos a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.education-logos img { display: block; height: max(74px, 5vw); width: auto; }
+.education-logos a:last-child { padding-inline: 11px; }
+.education-logos a:last-child img { height: max(42px, 2.85vw); }
+
+.education-line { height: 1px; margin-top: 0.6vw; background: var(--ink); }
+
+.education-list { display: grid; gap: 3.4rem; list-style: none; font-size: max(17px, 1.45vw); }
+.education-list li { display: grid; grid-template-columns: 1fr auto; gap: 0.7rem 2rem; }
+.education-list h3 { font-size: inherit; font-weight: 400; }
+.education-list .course { grid-row: 2; }
+.education-list .years { grid-area: 1 / 2; white-space: nowrap; }
+
+@media (max-width: 700px) {
+  .education { grid-template-columns: 1fr; gap: 2rem; padding-inline: 6vw; }
+  .education h2 { font-size: 11vw; }
+  .education-logos { gap: 14px; margin-top: 1.4rem; }
+  .education-line { width: 30vw; margin: 0; }
+  .education-list { gap: 2.4rem; }
+  .education-list li { grid-template-columns: 1fr; gap: 0.4rem; }
+  .education-list .course, .education-list .years { grid-area: auto; }
+}
+
+/* ---------- Big name (end of page) ---------- */
+/* Outlined pills above the big name */
+.end-links { display: flex; justify-content: flex-end; gap: 0.9rem; padding: 5vh 3vw 0; }
+.end-links a {
+  padding: 0.5em 1.4em;
+  border: 1.5px solid var(--ink);
+  border-radius: 99px;
+  color: var(--ink);
+  font-size: max(14px, 0.95vw);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.end-links a:is(:hover, :focus-visible) { background: var(--ink); color: var(--bg); }
+.end-links a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.name {
+  padding-top: 4vh;
+  padding-bottom: 1vw;
+  font-size: 14vw; /* script.js fine-tunes this to span the screen */
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.068em;
+  word-spacing: 0.02em;
+  white-space: nowrap;
+  width: max-content;
+  margin-inline: auto;
+  filter: url(#ink) var(--ink-flip);
+}
+
+/* Small gaps after each r; closer to 0 = wider */
+.r-gap   { letter-spacing: -0.032em; } /* r-u in ruhani */
+.r-gap-a { letter-spacing: -0.045em; } /* r-a in khurana */
+
+/* ---------- Black dot cursor (mouse only, switched on by script.js) ---------- */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  --dot: max(30px, 1.6vw);
+  width: var(--dot);
+  height: var(--dot);
+  margin: calc(var(--dot) / -2) 0 0 calc(var(--dot) / -2); /* centres the dot on the pointer */
+  border-radius: 99px;
+  background: #fff;
+  mix-blend-mode: difference; /* black on white, flips to white over black letters */
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+  transition: width 0.25s, height 0.25s, margin 0.25s;
+}
+
+/* Over the clock it opens up, to show it can be picked up */
+.cursor.is-grab { --dot: max(54px, 2.9vw); }
+
+/* Over a project the dot grows into a play button */
+.cursor.is-play {
+  --dot: 56px;
+  background: var(--ink);
+  mix-blend-mode: normal;
+}
+.cursor.is-play::after {
+  content: "";
+  position: absolute;
+  left: 23px;
+  top: 20px;
+  border: solid transparent;
+  border-width: 8px 0 8px 13px;
+  border-left-color: var(--bg);
+}
+
+/* Over an unfinished project it stretches into a small label */
+.cursor-note { display: none; }
+.cursor.is-note {
+  width: 190px;
+  height: 34px;
+  margin: -17px 0 0 -95px;
+  border-radius: 99px;
+  background: var(--ink);
+  mix-blend-mode: normal;
+}
+.cursor.is-note .cursor-note {
+  display: block;
+  color: var(--bg);
+  font-size: 13px;
+  line-height: 34px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.has-dot-cursor, .has-dot-cursor * { cursor: none !important; }
+.has-dot-cursor .cursor { opacity: 1; }
+
+
+/* Lighter photo on phones, where the quote sits right on top of it */
+@media (max-width: 700px) {
+  .backdrop { opacity: 0.2; }
+  .backdrop img {
+    height: 66%;
+    right: -12vw;
+    -webkit-mask: linear-gradient(transparent, #000 15%);
+    mask: linear-gradient(transparent, #000 15%);
+  }
+}
+
+/* ---------- A CD opened: its photos, one at a time ---------- */
+html:has(.album[open]) { overflow: hidden; }
+
+.album {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: color-mix(in srgb, #e2d1b6 28%, var(--bg)); /* same warm tint as the wall behind the page */
+  color: var(--ink);
+}
+.album[open] {
+  display: grid;
+  grid-template: 11vh 1fr 9vh / 9vw 1fr 9vw;
+  align-items: center;
+  justify-items: center;
+  animation: fade-in 0.3s both;
+}
+.album::backdrop { background: transparent; }
+.album.is-closing { opacity: 0; transition: opacity 0.25s; }
+.album [hidden] { display: none; }
+@keyframes fade-in { from { opacity: 0; } }
+
+.round-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+}
+.round-button svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.round-button:is(:hover, :focus-visible) { background: var(--ink); color: var(--bg); }
+.album-close { position: fixed; top: 2.5vh; right: 1.6vw; z-index: 6; }
+.album-prev { grid-area: 2 / 1; }
+.album-next { grid-area: 2 / 3; }
+.album-count { grid-area: 3 / 1 / 4 / 4; font-size: max(12px, 0.85vw); letter-spacing: 0.12em; }
+.album-stage { grid-area: 2 / 2; position: relative; width: 100%; height: 100%; touch-action: pan-y; }
+
+.album-photo { position: absolute; inset: 0; display: grid; place-items: center; }
+.album-card { padding: 14px 14px 0; border-radius: 4px; background: #fffdf8; color: #2a2522; text-align: center; box-shadow: 0 2px 4px #0003, 0 24px 50px #0004; }
+.album-card > img { display: block; max-width: calc(82vw - 60px); max-height: calc(80vh - 100px); width: auto; height: auto; }
+.album-card figcaption { width: 0; min-width: 100%; /* wraps to the photo, never widens it */ text-wrap: balance; padding: 14px 8px 18px; font: italic 400 26px/1.1 "Instrument Serif", Georgia, serif; }
+/* No photos yet: the disc itself */
+.album-cover { width: min(50vh, 64vw); aspect-ratio: 1; padding: 5%; }
+.album-card small { display: block; margin-top: 8px; font: 400 12px/1.2 Inter, sans-serif; letter-spacing: 0.08em; opacity: 0.7; }
+
+@media (max-width: 700px) {
+  /* Arrows go under the photo */
+  .album[open] { grid-template: 72px 1fr 84px / 1fr 1fr 1fr; }
+  .album-stage { grid-area: 2 / 1 / 3 / 4; }
+  .album-prev { grid-area: 3 / 1; }
+  .album-count { grid-area: 3 / 2; }
+  .album-next { grid-area: 3 / 3; }
+  .album-card figcaption { font-size: 21px; }
+  .album-card > img { max-width: calc(88vw - 28px); max-height: calc(100vh - 260px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .album[open] { animation: none; }
+  .album.is-closing { transition: none; }
+}
