@@ -158,59 +158,74 @@ placeClock();
 document.fonts.ready.then(placeClock);
 window.addEventListener("resize", placeClock);
 
-// ---------- Journey ----------
-// As you scroll down, its CDs rise in with their discs turning to upright, one after
-// another in each row, then the title appears
-const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-const journeyCds = [...document.querySelectorAll(".shelf--first .card")].map((card) => ({
-  card,
-  mover: card.querySelector(".card-move"),
-  disc: card.querySelector(".disc-art"),
-  start: 0,    // scroll position where its row starts to come into view
-  end: 1,      // scroll position where its row has arrived
-  progress: 0, // smoothed 0 (out of view) to 1 (in place)
-}));
+// ---------- About terminal ----------
+// The first time it is scrolled to, the command types itself and the text prints
+const terminal = document.querySelector(".terminal--about");
 
-const clamp = (n) => Math.min(1, Math.max(0, n));
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const command = terminal.querySelector(".command");
+  const typed = command.textContent;
+  const lines = [...terminal.querySelectorAll(".output > *")];
+  terminal.classList.add("is-typing");
+  command.textContent = "";
 
-function setFade(el, amount) {
-  el.style.opacity = amount;
-  el.style.visibility = amount ? "visible" : "hidden";
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  const run = async () => {
+    if (terminal.getBoundingClientRect().top > window.innerHeight * 0.75) return;
+    window.removeEventListener("scroll", run);
+    await wait(300);
+    for (const letter of typed) { command.textContent += letter; await wait(55); }
+    await wait(250);
+    for (const line of lines) { line.classList.add("is-printed"); await wait(220); }
+    terminal.classList.remove("is-typing");
+  };
+  window.addEventListener("scroll", run, { passive: true });
+  run();
 }
 
-function measure() {
-  for (const cd of journeyCds) {
-    const top = cd.card.getBoundingClientRect().top + window.scrollY;
-    cd.start = Math.max(0, top - window.innerHeight);
-    cd.end = Math.max(cd.start + 1, top + cd.mover.offsetHeight / 2 - window.innerHeight * 0.45);
+// ---------- Journey and projects ----------
+// The badges drop from behind their rail, one after another, the first time each row is
+// scrolled to. After that they sway (style.css) and tilt towards the mouse.
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+const cards = [...document.querySelectorAll(".card")];
+
+if (!calm.matches) {
+  let waiting = cards;
+  for (const card of cards) {
+    card.classList.add("is-waiting");
+    card.addEventListener("animationend", () => card.classList.remove("is-dropping"));
+  }
+  const dropBadges = () => {
+    const due = waiting.filter((card) => card.getBoundingClientRect().top < window.innerHeight * 0.7);
+    waiting = waiting.filter((card) => !due.includes(card));
+    due.forEach((card, i) => {
+      card.style.setProperty("--late", `${i * 0.14}s`);
+      card.classList.replace("is-waiting", "is-dropping");
+    });
+    if (!waiting.length) window.removeEventListener("scroll", dropBadges);
+  };
+  window.addEventListener("scroll", dropBadges, { passive: true });
+  dropBadges();
+
+  for (const card of cards) {
+    const pass = card.querySelector(".pass");
+    card.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const box = card.getBoundingClientRect();
+      const x = (e.clientX - box.left) / box.width - 0.5; // -0.5 left edge to 0.5 right edge
+      const y = (e.clientY - box.top) / box.height - 0.5;
+      pass.style.setProperty("--ry", `${x * 22}deg`);
+      pass.style.setProperty("--rx", `${y * -14}deg`);
+      pass.style.setProperty("--shine", `${50 - x * 90}%`);
+    });
+    card.addEventListener("pointerleave", () => {
+      for (const name of ["--rx", "--ry", "--shine"]) pass.style.removeProperty(name);
+    });
   }
 }
 
-function drawJourney() {
-  journeyCds.forEach((cd, i) => {
-    const target = clamp((window.scrollY - cd.start) / (cd.end - cd.start));
-    cd.progress += (target - cd.progress) * (calm.matches ? 1 : 0.14);
-    if (Math.abs(target - cd.progress) < 0.0005) cd.progress = target;
-
-    const shown = clamp((cd.progress - 0.1 - (i % 3) * 0.15) / 0.5);
-    const left = calm.matches ? 0 : 1 - shown;
-    setFade(cd.card, shown);
-    cd.mover.style.transform = left ? `translateY(${left * 60}px)` : "none";
-    cd.disc.style.transform = `rotate(${left * -150}deg)`;
-  });
-  setFade(shelfTitle, clamp((journeyCds[0].progress - 0.65) / 0.3));
-
-  requestAnimationFrame(drawJourney);
-}
-
-measure();
-document.fonts.ready.then(measure);
-window.addEventListener("resize", measure);
-window.addEventListener("load", measure);
-requestAnimationFrame(drawJourney);
-
-// ---------- Photos inside the CDs ----------
-// The photos inside each CD, in the order they are shown
+// ---------- Photos inside the badges ----------
+// The photos inside each badge, in the order they are shown
 const ALBUMS = {
   iit: [
     "images/gallery/iit/e-summit-25.jpg",
@@ -219,16 +234,47 @@ const ALBUMS = {
     "images/gallery/iit/thomason-building-night.jpg",
     "images/gallery/iit/speaker-session.jpg",
   ],
-  genai: ["images/ruhani-hackathon.jpg?v=2"],
-  rotaract: [],
-  upes: [],
-  acm: [],
+  genai: [
+    "images/gallery/genai/leela-palace-hall.jpg",
+    "images/gallery/genai/ruhani-at-hackathon.jpg",
+    "images/gallery/genai/team-by-the-pond.jpg",
+    "images/gallery/genai/team-badges.jpg",
+    "images/gallery/genai/team-at-leela-palace.jpg",
+  ],
+  rotaract: [
+    "images/gallery/rotaract/badge-presentation.jpg",
+    "images/gallery/rotaract/chair-youth-services.jpg",
+    "images/gallery/rotaract/membership-certificate.jpg",
+    "images/gallery/rotaract/ryla-2026-guests.jpg",
+    "images/gallery/rotaract/ryla-2026-token-of-gratitude.jpg",
+    "images/gallery/rotaract/ryla-2026-stage.jpg",
+    "images/gallery/rotaract/ryla-2026-team.jpg",
+    "images/gallery/rotaract/chair-rotary-foundation.jpg",
+  ],
+  upes: [
+    "images/gallery/upes/ruhani-on-campus.jpg",
+    "images/gallery/upes/tomorrow-owners-team.jpg",
+    "images/gallery/upes/srijan-prabhaar-2025.jpg",
+    "images/gallery/upes/enabler-mentor-changemaker-badges.jpg",
+    "images/gallery/upes/ruhani-by-the-solar-tree.jpg",
+  ],
+  acm: [
+    "images/gallery/acm/on-campus.jpg",
+    "images/gallery/acm/chapter-team.jpg",
+    "images/gallery/acm/national-space-day-certificate.jpg",
+    "images/gallery/acm/team-on-stage.jpg",
+  ],
 };
+
+for (const card of cards) {
+  const photos = ALBUMS[card.dataset.album];
+  if (photos) card.querySelector(".photo-count").textContent = photos.length ? `${photos.length} photos` : "photos coming soon";
+}
 
 const album = document.querySelector(".album");
 const stage = album.querySelector(".album-stage");
 const countEl = album.querySelector(".album-count");
-let openCard = null; // the CD whose photos are showing
+let openCard = null; // the badge whose photos are showing
 let photoIndex = 0;
 
 document.querySelector(".shelf--first").addEventListener("click", (e) => {
@@ -274,7 +320,7 @@ function showPhoto(index, direction) {
   } else {
     const cover = document.createElement("div");
     cover.className = "album-cover";
-    cover.append(openCard.querySelector(".disc-art").cloneNode(true));
+    cover.append(openCard.querySelector(".pass-photo").cloneNode(true));
     card.prepend(cover);
     card.lastElementChild.insertAdjacentHTML("beforeend", "<small>photos coming soon</small>");
   }

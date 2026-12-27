@@ -14,7 +14,7 @@
       document.documentElement.dataset.theme = dark ? "dark" : "light";
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=72">
+  <link rel="stylesheet" href="style.css?v=90">
 </head>
 <body>
   <!-- Ink effect: blur rounds the letters, noise roughens the edge, contrast makes it solid again -->
@@ -41,33 +41,8 @@
       <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 14 -6"/>
     </filter>
 
-    <!-- Halftone print texture and the red disc's gradient -->
-    <pattern id="halftone" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="2.5" cy="2.5" r="1.1" fill="#fff" opacity=".38"/></pattern>
-    <linearGradient id="cd-red" x1="0" y1="0.2" x2="1" y2="0.8"><stop offset=".25" stop-color="#160403"/><stop offset="1" stop-color="#e0301c"/></linearGradient>
-    <linearGradient id="plastic" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4e4e8"/><stop offset=".5" stop-color="#f4f4f6"/><stop offset="1" stop-color="#e2e2e7"/></linearGradient>
-
-    <!-- Clear CD case, drawn once and reused -->
-    <symbol id="cd-case" viewBox="0 0 493 437">
-      <rect x="1" y="1" width="491" height="435" rx="3" fill="url(#plastic)" stroke="#a9a9b0" stroke-width="1.5"/>
-      <g fill="none" stroke="#fff" stroke-width="3"><path d="M9 4V433M54 14V423M66 14V423M485 6V431M4 11H489M4 426H489"/><circle cx="257" cy="218.500" r="208"/></g>
-      <g fill="none" stroke="#b4b4bb" stroke-width="1.200">
-        <path d="M6 3V434M12 14V423M17 14V423M51 14V423M57 14V423M63 3V434M481 14V423M487 3V434M3 8H490M3 14H490M3 423H490M3 429H490"/>
-        <circle cx="257" cy="218.500" r="210"/><circle cx="257" cy="218.500" r="206"/>
-      </g>
-      <g fill="#ececf0" stroke="#a4a4ac" stroke-width="1.300">
-        <path d="M181 2H334V14H181zM181 423H334V435H181z"/>
-        <path d="M96 14a22 20 0 0 0 44 0zM374 14a22 20 0 0 0 44 0zM96 423a22 20 0 0 1 44 0zM374 423a22 20 0 0 1 44 0z"/>
-        <path d="M473 86h12v26h-12zM473 206h12v26h-12zM473 326h12v26h-12zM3 3h13v13H3zM3 421h13v13H3z"/>
-      </g>
-      <g fill="none" stroke="#a4a4ac" stroke-width="1.200"><path d="M103 14a15 13 0 0 0 30 0M381 14a15 13 0 0 0 30 0M103 423a15 13 0 0 1 30 0M381 423a15 13 0 0 1 30 0M72 20v26l8 12M72 417v-26l8-12M470 20v26l-6 10M470 417v-26l-6-10"/></g>
-    </symbol>
-    <!-- Spindle that holds the disc -->
-    <symbol id="cd-hub" viewBox="-54 -54 108 108">
-      <circle r="52" fill="#e3e3e6" stroke="#b0b0b6"/><circle r="45" fill="#f1f1f3" stroke="#c6c6cb"/>
-      <g stroke="#c2c2c8" stroke-width="6" stroke-linecap="round"><path d="M20.0 0.0L34.0 0.0"/><path d="M17.3 10.0L29.4 17.0"/><path d="M10.0 17.3L17.0 29.4"/><path d="M0.0 20.0L0.0 34.0"/><path d="M-10.0 17.3L-17.0 29.4"/><path d="M-17.3 10.0L-29.4 17.0"/><path d="M-20.0 0.0L-34.0 0.0"/><path d="M-17.3 -10.0L-29.4 -17.0"/><path d="M-10.0 -17.3L-17.0 -29.4"/><path d="M-0.0 -20.0L-0.0 -34.0"/><path d="M10.0 -17.3L17.0 -29.4"/><path d="M17.3 -10.0L29.4 -17.0"/></g>
-      <g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M20.0 0.0L34.0 0.0"/><path d="M17.3 10.0L29.4 17.0"/><path d="M10.0 17.3L17.0 29.4"/><path d="M0.0 20.0L0.0 34.0"/><path d="M-10.0 17.3L-17.0 29.4"/><path d="M-17.3 10.0L-29.4 17.0"/><path d="M-20.0 0.0L-34.0 0.0"/><path d="M-17.3 -10.0L-29.4 -17.0"/><path d="M-10.0 -17.3L-17.0 -29.4"/><path d="M-0.0 -20.0L-0.0 -34.0"/><path d="M10.0 -17.3L17.0 -29.4"/><path d="M17.3 -10.0L29.4 -17.0"/></g>
-      <circle r="13" fill="#fff" stroke="#cfcfd4"/>
-    </symbol>
+    <!-- Gold contact chip on the badges -->
+    <symbol id="chip" viewBox="0 0 34 26"><rect x=".5" y=".5" width="33" height="25" rx="4" fill="#e3bf6a" stroke="#8a6a1f"/><path d="M0 9h11v8H0M34 9H23v8h11M11 9V.5M23 9V.5M11 17v8.500M23 17v8.500M11 9h12v8H11z" fill="none" stroke="#8a6a1f"/></symbol>
   </svg>
 
   <button class="theme-toggle" type="button">
@@ -114,152 +89,160 @@
 
     <div class="about-page" id="about">
     <section class="about" aria-labelledby="about-title">
-      <img class="about-keys" src="images/about/keys.webp?v=2" width="755" height="697" alt="Ruhani’s photo in a clear keychain holder, with TryHackMe and Hack The Box charms, a HACKED tag, an Offensive Security tag and a HACK ribbon">
-      <img class="about-pin" src="images/about/pin.webp" width="164" height="164" alt="Cummins pin badge">
+      <!-- Portrait drawn in code characters, with a few facts under it -->
+      <div class="terminal terminal--id">
+        <div class="terminal-bar" aria-hidden="true"><span>neofetch</span><i></i><i></i><i></i></div>
+        <div class="terminal-screen">
+          <p class="prompt" aria-hidden="true"><span class="p-line">┌──(</span><b>ruhanikhurana@ruhani</b><span class="p-line">)-[</span><strong>~</strong><span class="p-line">]</span><br><span class="p-line">└─</span><b>$</b> <span class="command">neofetch</span></p>
+          <div class="portrait"><img src="images/about/ruhani-in-code.webp?v=2" alt="Ruhani’s portrait drawn in green code characters"></div>
+          <dl>
+            <div><dt>role</dt><dd>CS student @ UPES</dd></div>
+            <div><dt>focus</dt><dd>cybersecurity + AI</dd></div>
+            <div><dt>tryhackme</dt><dd>top 2%</dd></div>
+            <div><dt>genai</dt><dd>top 10 finalist</dd></div>
+            <div><dt>into</dt><dd>CTFs, hackathons</dd></div>
+            <div><dt>flag</dt><dd>flag{curiosity_is_my_exploit}</dd></div>
+          </dl>
+        </div>
+      </div>
       <img class="about-hats" src="images/about/hats.webp" width="600" height="365" alt="A red hat and a black hat">
-      <div class="about-text">
-        <h2 id="about-title">A little bit about me!</h2>
-        <p>I'm a pre-final year Computer Science student at UPES with a curiosity for cybersecurity, AI, and everything in between. I enjoy thinking like an attacker, solving CTF challenges, exploring vulnerabilities, and finding creative ways to make systems more secure.</p>
-        <p>From competing in CTFs and hackathons to experimenting with AI-driven security solutions, I love turning curiosity into hands-on experience. A Top 2% TryHackMe player and Google GenAI Exchange Top 10 Finalist, I'm always up for a new challenge, a tricky problem, or an idea worth building.</p>
-        <p>When I'm not chasing flags or exploring the next vulnerability, I'm probably building something, learning something new, or questioning how something works!</p>
+      <!-- Kali Linux style terminal; script.js types the command and prints the text -->
+      <div class="terminal terminal--about">
+        <div class="terminal-bar" aria-hidden="true"><span>ruhanikhurana@ruhani: ~</span><i></i><i></i><i></i></div>
+        <div class="terminal-menu" aria-hidden="true"><span>File</span><span>Actions</span><span>Edit</span><span>View</span><span>Help</span></div>
+        <div class="terminal-screen">
+          <p class="prompt" aria-hidden="true"><span class="p-line">┌──(</span><b>ruhanikhurana@ruhani</b><span class="p-line">)-[</span><strong>~</strong><span class="p-line">]</span><br><span class="p-line">└─</span><b>$</b> <span class="command">cat about_me.txt</span></p>
+          <div class="output">
+            <h2 id="about-title">A little bit about me!</h2>
+            <p>I'm a pre-final year Computer Science student at UPES with a curiosity for cybersecurity, AI, and everything in between. I enjoy thinking like an attacker, solving CTF challenges, exploring vulnerabilities, and finding creative ways to make systems more secure.</p>
+            <p>From competing in CTFs and hackathons to experimenting with AI-driven security solutions, I love turning curiosity into hands-on experience. A Top 2% TryHackMe player and Google GenAI Exchange Top 10 Finalist, I'm always up for a new challenge, a tricky problem, or an idea worth building.</p>
+            <p>When I'm not chasing flags or exploring the next vulnerability, I'm probably building something, learning something new, or questioning how something works!</p>
+            <p class="prompt" aria-hidden="true"><span class="p-line">┌──(</span><b>ruhanikhurana@ruhani</b><span class="p-line">)-[</span><strong>~</strong><span class="p-line">]</span><br><span class="p-line">└─</span><b>$</b> <i class="caret"></i></p>
+          </div>
+        </div>
       </div>
     </section>
     </div>
 
     <section class="work" aria-label="Journey and projects">
-      <!-- Five CDs; the photos inside each one are listed at the end of script.js -->
+      <!-- Access badges on lanyards; --accent is the colour of each one. The photos inside
+           each badge are listed at the end of script.js -->
       <div class="shelf shelf--first" id="journey">
         <h2 class="shelf-title">journey</h2>
-        <article class="card" data-album="iit" data-name="IIT Roorkee">
-          <div class="card-move">
-            <div class="case">
-              <svg class="case-body" aria-hidden="true"><use href="#cd-case"/></svg>
-              <svg class="case-hub" aria-hidden="true"><use href="#cd-hub"/></svg>
-              <div class="disc"><div class="disc-art">
-                <svg viewBox="-204 -204 408 408" role="img" aria-label="IIT Roorkee: the E-Summit 25 stage"><image href="images/gallery/iit/cover.jpg" x="-204" y="-204" width="408" height="408"/></svg>
-              </div></div>
+        <article class="card" style="--accent: #2f6bff" data-album="iit" data-name="IIT Roorkee">
+          <div class="hang"><div class="badge">
+            <div class="strap" aria-hidden="true"><span>ruhani</span></div>
+            <div class="clip" aria-hidden="true"></div>
+            <div class="pass">
+              <div class="pass-head" aria-hidden="true"><span>access pass</span><svg viewBox="0 0 34 26"><use href="#chip"/></svg></div>
+              <div class="pass-photo"><img src="images/gallery/iit/cover.jpg" alt="The E-Summit 25 stage"></div>
+              <p class="pass-name">IIT Roorkee</p>
+              <p class="pass-meta"><span class="photo-count">see photos</span></p>
+              <div class="pass-code" aria-hidden="true"><i></i><span>0x01</span></div>
             </div>
-          </div>
-          <div class="card-info">
-            <p>IIT Roorkee</p>
-            <ul><li>See photos</li></ul>
-          </div>
+          </div></div>
           <button class="card-open" type="button" aria-label="IIT Roorkee: see photos"></button>
         </article>
-        <article class="card" data-album="genai" data-name="Google GenAI Exchange Hackathon">
-          <div class="card-move">
-            <div class="case">
-              <svg class="case-body" aria-hidden="true"><use href="#cd-case"/></svg>
-              <svg class="case-hub" aria-hidden="true"><use href="#cd-hub"/></svg>
-              <div class="disc"><div class="disc-art">
-                <svg viewBox="-204 -204 408 408" role="img" aria-label="Google GenAI Exchange Hackathon"><image href="images/ruhani-hackathon.jpg?v=2" x="-204" y="-204" width="408" height="440" preserveAspectRatio="xMidYMin slice"/><rect x="-204" y="88" width="408" height="116" fill="#2457d6"/><text x="0" y="146" fill="#fff" font-size="48" font-weight="700" letter-spacing="-2.9" text-anchor="middle">genai top 10</text></svg>
-              </div></div>
+        <article class="card" style="--accent: #12a150" data-album="genai" data-name="Google GenAI Exchange Hackathon">
+          <div class="hang"><div class="badge">
+            <div class="strap" aria-hidden="true"><span>ruhani</span></div>
+            <div class="clip" aria-hidden="true"></div>
+            <div class="pass">
+              <div class="pass-head" aria-hidden="true"><span>access pass</span><svg viewBox="0 0 34 26"><use href="#chip"/></svg></div>
+              <div class="pass-photo"><img src="images/gallery/genai/cover.jpg" alt="The hall at The Leela Palace, Bengaluru"></div>
+              <p class="pass-name">Google GenAI Exchange Hackathon</p>
+              <p class="pass-meta">top 10 / <span class="photo-count">see photos</span></p>
+              <div class="pass-code" aria-hidden="true"><i></i><span>0x02</span></div>
             </div>
-          </div>
-          <div class="card-info">
-            <p>Google GenAI Exchange Hackathon</p>
-            <ul><li>Top 10</li><li>See photos</li></ul>
-          </div>
+          </div></div>
           <button class="card-open" type="button" aria-label="Google GenAI Exchange Hackathon: see photos"></button>
         </article>
-        <article class="card" data-album="rotaract" data-name="Rotaract Club of Rudrapur United">
-          <div class="card-move">
-            <div class="case">
-              <svg class="case-body" aria-hidden="true"><use href="#cd-case"/></svg>
-              <svg class="case-hub" aria-hidden="true"><use href="#cd-hub"/></svg>
-              <div class="disc"><div class="disc-art">
-                <svg viewBox="-204 -204 408 408" role="img" aria-label="Rotaract Club of Rudrapur United"><rect x="-204" y="-204" width="408" height="408" fill="#c81e5b"/><g transform="translate(0 0)"><g fill="#d63a70"><path d="M0 0L-34 -520L34 -520z" transform="rotate(0)"/><path d="M0 0L-34 -520L34 -520z" transform="rotate(20)"/><path d="M0 0L-34 -520L34 -520z" transform="rotate(40)"/><path d="M0 0L-34 -520L34 -520z" transform="rotate(60)"/><path d="M0 0L-34 -520L34 -520z" transform="rotate(80)"/><path d="M0 0L-34 -520L34 -520z" transform="rotate(100)"/><path d="M0 0L-34 -520L34 -520z" transform="rotate(120)"/><path d="M0 0L-34 -520L34 -520z" transform="rotate(140)"/><path d="M0 0L-34 -520L34 -520z" transform="rotate(160)"/><path d="M0 0L-34 -520L34 -520z" transform="rotate(180)"/><path d="M0 0L-34 -520L34 -520z" transform="rotate(200)"/><path d="M0 0L-34 -520L34 -520z" transform="rotate(220)"/><path d="M0 0L-34 -520L34 -520z" transform="rotate(240)"/><path d="M0 0L-34 -520L34 -520z" transform="rotate(260)"/><path d="M0 0L-34 -520L34 -520z" transform="rotate(280)"/><path d="M0 0L-34 -520L34 -520z" transform="rotate(300)"/><path d="M0 0L-34 -520L34 -520z" transform="rotate(320)"/><path d="M0 0L-34 -520L34 -520z" transform="rotate(340)"/></g><g fill="#ffd166"><rect x="-13" y="-122" width="26" height="30" rx="4" transform="rotate(0)"/><rect x="-13" y="-122" width="26" height="30" rx="4" transform="rotate(30)"/><rect x="-13" y="-122" width="26" height="30" rx="4" transform="rotate(60)"/><rect x="-13" y="-122" width="26" height="30" rx="4" transform="rotate(90)"/><rect x="-13" y="-122" width="26" height="30" rx="4" transform="rotate(120)"/><rect x="-13" y="-122" width="26" height="30" rx="4" transform="rotate(150)"/><rect x="-13" y="-122" width="26" height="30" rx="4" transform="rotate(180)"/><rect x="-13" y="-122" width="26" height="30" rx="4" transform="rotate(210)"/><rect x="-13" y="-122" width="26" height="30" rx="4" transform="rotate(240)"/><rect x="-13" y="-122" width="26" height="30" rx="4" transform="rotate(270)"/><rect x="-13" y="-122" width="26" height="30" rx="4" transform="rotate(300)"/><rect x="-13" y="-122" width="26" height="30" rx="4" transform="rotate(330)"/><circle r="104"/></g><circle r="84" fill="#c81e5b"/><g fill="#fff3e2"><g transform="rotate(0)"><circle cy="-62" r="12"/><path d="M-19 -24a19 22 0 0 1 38 0z"/></g><g transform="rotate(72)"><circle cy="-62" r="12"/><path d="M-19 -24a19 22 0 0 1 38 0z"/></g><g transform="rotate(144)"><circle cy="-62" r="12"/><path d="M-19 -24a19 22 0 0 1 38 0z"/></g><g transform="rotate(216)"><circle cy="-62" r="12"/><path d="M-19 -24a19 22 0 0 1 38 0z"/></g><g transform="rotate(288)"><circle cy="-62" r="12"/><path d="M-19 -24a19 22 0 0 1 38 0z"/></g><circle r="10"/></g></g><text x="0" y="172" fill="#fff" font-size="48" font-weight="700" letter-spacing="-2.9" text-anchor="middle">rotaract</text></svg>
-              </div></div>
+        <article class="card" style="--accent: #d81b60" data-album="rotaract" data-name="Rotaract Club of Rudrapur United">
+          <div class="hang"><div class="badge">
+            <div class="strap" aria-hidden="true"><span>ruhani</span></div>
+            <div class="clip" aria-hidden="true"></div>
+            <div class="pass">
+              <div class="pass-head" aria-hidden="true"><span>access pass</span><svg viewBox="0 0 34 26"><use href="#chip"/></svg></div>
+              <div class="pass-photo"><img src="images/gallery/rotaract/cover.jpg" alt="Poster: Rtr. Ruhani Khurana, Chair - Youth Services"></div>
+              <p class="pass-name">Rotaract Club of Rudrapur United</p>
+              <p class="pass-meta"><span class="photo-count">see photos</span></p>
+              <div class="pass-code" aria-hidden="true"><i></i><span>0x03</span></div>
             </div>
-          </div>
-          <div class="card-info">
-            <p>Rotaract Club of Rudrapur United</p>
-            <ul><li>See photos</li></ul>
-          </div>
+          </div></div>
           <button class="card-open" type="button" aria-label="Rotaract Club of Rudrapur United: see photos"></button>
         </article>
-        <article class="card" data-album="upes" data-name="UPES">
-          <div class="card-move">
-            <div class="case">
-              <svg class="case-body" aria-hidden="true"><use href="#cd-case"/></svg>
-              <svg class="case-hub" aria-hidden="true"><use href="#cd-hub"/></svg>
-              <div class="disc"><div class="disc-art">
-                <svg viewBox="-204 -204 408 408" role="img" aria-label="UPES"><circle r="203" fill="#fff" stroke="#d5d8dd" stroke-width="2"/><circle r="188" fill="none" stroke="#1b75bc" stroke-width="7" stroke-dasharray="236 158" stroke-linecap="round"/><image href="images/upes.png" x="-105" y="-150" width="210" height="82"/><text x="0" y="140" fill="#111" font-size="58" font-weight="700" letter-spacing="-3.5" text-anchor="middle">upes</text></svg>
-              </div></div>
+        <article class="card" style="--accent: #e8590c" data-album="upes" data-name="UPES">
+          <div class="hang"><div class="badge">
+            <div class="strap" aria-hidden="true"><span>ruhani</span></div>
+            <div class="clip" aria-hidden="true"></div>
+            <div class="pass">
+              <div class="pass-head" aria-hidden="true"><span>access pass</span><svg viewBox="0 0 34 26"><use href="#chip"/></svg></div>
+              <div class="pass-photo"><div class="pass-logo pass-logo--upes"><img src="images/upes.png" alt="UPES logo"></div></div>
+              <p class="pass-name">UPES</p>
+              <p class="pass-meta"><span class="photo-count">see photos</span></p>
+              <div class="pass-code" aria-hidden="true"><i></i><span>0x04</span></div>
             </div>
-          </div>
-          <div class="card-info">
-            <p>UPES</p>
-            <ul><li>See photos</li></ul>
-          </div>
+          </div></div>
           <button class="card-open" type="button" aria-label="UPES: see photos"></button>
         </article>
-        <article class="card" data-album="acm" data-name="UPES ACM &amp; ACM-W">
-          <div class="card-move">
-            <div class="case">
-              <svg class="case-body" aria-hidden="true"><use href="#cd-case"/></svg>
-              <svg class="case-hub" aria-hidden="true"><use href="#cd-hub"/></svg>
-              <div class="disc"><div class="disc-art">
-                <svg viewBox="-204 -204 408 408" role="img" aria-label="UPES ACM and ACM-W"><rect x="-204" y="-204" width="408" height="408" fill="#0f7fb5"/><g fill="#3b9cca"><circle cx="-195" cy="-195" r="3"/><circle cx="-195" cy="-165" r="3"/><circle cx="-195" cy="-135" r="3"/><circle cx="-195" cy="-105" r="3"/><circle cx="-195" cy="-75" r="3"/><circle cx="-195" cy="-45" r="3"/><circle cx="-195" cy="-15" r="3"/><circle cx="-195" cy="15" r="3"/><circle cx="-195" cy="45" r="3"/><circle cx="-195" cy="75" r="3"/><circle cx="-195" cy="105" r="3"/><circle cx="-195" cy="135" r="3"/><circle cx="-195" cy="165" r="3"/><circle cx="-195" cy="195" r="3"/><circle cx="-165" cy="-195" r="3"/><circle cx="-165" cy="-165" r="3"/><circle cx="-165" cy="-135" r="3"/><circle cx="-165" cy="-105" r="3"/><circle cx="-165" cy="-75" r="3"/><circle cx="-165" cy="-45" r="3"/><circle cx="-165" cy="-15" r="3"/><circle cx="-165" cy="15" r="3"/><circle cx="-165" cy="45" r="3"/><circle cx="-165" cy="75" r="3"/><circle cx="-165" cy="105" r="3"/><circle cx="-165" cy="135" r="3"/><circle cx="-165" cy="165" r="3"/><circle cx="-165" cy="195" r="3"/><circle cx="-135" cy="-195" r="3"/><circle cx="-135" cy="-165" r="3"/><circle cx="-135" cy="-135" r="3"/><circle cx="-135" cy="-105" r="3"/><circle cx="-135" cy="-75" r="3"/><circle cx="-135" cy="-45" r="3"/><circle cx="-135" cy="-15" r="3"/><circle cx="-135" cy="15" r="3"/><circle cx="-135" cy="45" r="3"/><circle cx="-135" cy="75" r="3"/><circle cx="-135" cy="105" r="3"/><circle cx="-135" cy="135" r="3"/><circle cx="-135" cy="165" r="3"/><circle cx="-135" cy="195" r="3"/><circle cx="-105" cy="-195" r="3"/><circle cx="-105" cy="-165" r="3"/><circle cx="-105" cy="-135" r="3"/><circle cx="-105" cy="-105" r="3"/><circle cx="-105" cy="-75" r="3"/><circle cx="-105" cy="-45" r="3"/><circle cx="-105" cy="-15" r="3"/><circle cx="-105" cy="15" r="3"/><circle cx="-105" cy="45" r="3"/><circle cx="-105" cy="75" r="3"/><circle cx="-105" cy="105" r="3"/><circle cx="-105" cy="135" r="3"/><circle cx="-105" cy="165" r="3"/><circle cx="-105" cy="195" r="3"/><circle cx="-75" cy="-195" r="3"/><circle cx="-75" cy="-165" r="3"/><circle cx="-75" cy="-135" r="3"/><circle cx="-75" cy="-105" r="3"/><circle cx="-75" cy="-75" r="3"/><circle cx="-75" cy="-45" r="3"/><circle cx="-75" cy="-15" r="3"/><circle cx="-75" cy="15" r="3"/><circle cx="-75" cy="45" r="3"/><circle cx="-75" cy="75" r="3"/><circle cx="-75" cy="105" r="3"/><circle cx="-75" cy="135" r="3"/><circle cx="-75" cy="165" r="3"/><circle cx="-75" cy="195" r="3"/><circle cx="-45" cy="-195" r="3"/><circle cx="-45" cy="-165" r="3"/><circle cx="-45" cy="-135" r="3"/><circle cx="-45" cy="-105" r="3"/><circle cx="-45" cy="-75" r="3"/><circle cx="-45" cy="-45" r="3"/><circle cx="-45" cy="-15" r="3"/><circle cx="-45" cy="15" r="3"/><circle cx="-45" cy="45" r="3"/><circle cx="-45" cy="75" r="3"/><circle cx="-45" cy="105" r="3"/><circle cx="-45" cy="135" r="3"/><circle cx="-45" cy="165" r="3"/><circle cx="-45" cy="195" r="3"/><circle cx="-15" cy="-195" r="3"/><circle cx="-15" cy="-165" r="3"/><circle cx="-15" cy="-135" r="3"/><circle cx="-15" cy="-105" r="3"/><circle cx="-15" cy="-75" r="3"/><circle cx="-15" cy="-45" r="3"/><circle cx="-15" cy="-15" r="3"/><circle cx="-15" cy="15" r="3"/><circle cx="-15" cy="45" r="3"/><circle cx="-15" cy="75" r="3"/><circle cx="-15" cy="105" r="3"/><circle cx="-15" cy="135" r="3"/><circle cx="-15" cy="165" r="3"/><circle cx="-15" cy="195" r="3"/><circle cx="15" cy="-195" r="3"/><circle cx="15" cy="-165" r="3"/><circle cx="15" cy="-135" r="3"/><circle cx="15" cy="-105" r="3"/><circle cx="15" cy="-75" r="3"/><circle cx="15" cy="-45" r="3"/><circle cx="15" cy="-15" r="3"/><circle cx="15" cy="15" r="3"/><circle cx="15" cy="45" r="3"/><circle cx="15" cy="75" r="3"/><circle cx="15" cy="105" r="3"/><circle cx="15" cy="135" r="3"/><circle cx="15" cy="165" r="3"/><circle cx="15" cy="195" r="3"/><circle cx="45" cy="-195" r="3"/><circle cx="45" cy="-165" r="3"/><circle cx="45" cy="-135" r="3"/><circle cx="45" cy="-105" r="3"/><circle cx="45" cy="-75" r="3"/><circle cx="45" cy="-45" r="3"/><circle cx="45" cy="-15" r="3"/><circle cx="45" cy="15" r="3"/><circle cx="45" cy="45" r="3"/><circle cx="45" cy="75" r="3"/><circle cx="45" cy="105" r="3"/><circle cx="45" cy="135" r="3"/><circle cx="45" cy="165" r="3"/><circle cx="45" cy="195" r="3"/><circle cx="75" cy="-195" r="3"/><circle cx="75" cy="-165" r="3"/><circle cx="75" cy="-135" r="3"/><circle cx="75" cy="-105" r="3"/><circle cx="75" cy="-75" r="3"/><circle cx="75" cy="-45" r="3"/><circle cx="75" cy="-15" r="3"/><circle cx="75" cy="15" r="3"/><circle cx="75" cy="45" r="3"/><circle cx="75" cy="75" r="3"/><circle cx="75" cy="105" r="3"/><circle cx="75" cy="135" r="3"/><circle cx="75" cy="165" r="3"/><circle cx="75" cy="195" r="3"/><circle cx="105" cy="-195" r="3"/><circle cx="105" cy="-165" r="3"/><circle cx="105" cy="-135" r="3"/><circle cx="105" cy="-105" r="3"/><circle cx="105" cy="-75" r="3"/><circle cx="105" cy="-45" r="3"/><circle cx="105" cy="-15" r="3"/><circle cx="105" cy="15" r="3"/><circle cx="105" cy="45" r="3"/><circle cx="105" cy="75" r="3"/><circle cx="105" cy="105" r="3"/><circle cx="105" cy="135" r="3"/><circle cx="105" cy="165" r="3"/><circle cx="105" cy="195" r="3"/><circle cx="135" cy="-195" r="3"/><circle cx="135" cy="-165" r="3"/><circle cx="135" cy="-135" r="3"/><circle cx="135" cy="-105" r="3"/><circle cx="135" cy="-75" r="3"/><circle cx="135" cy="-45" r="3"/><circle cx="135" cy="-15" r="3"/><circle cx="135" cy="15" r="3"/><circle cx="135" cy="45" r="3"/><circle cx="135" cy="75" r="3"/><circle cx="135" cy="105" r="3"/><circle cx="135" cy="135" r="3"/><circle cx="135" cy="165" r="3"/><circle cx="135" cy="195" r="3"/><circle cx="165" cy="-195" r="3"/><circle cx="165" cy="-165" r="3"/><circle cx="165" cy="-135" r="3"/><circle cx="165" cy="-105" r="3"/><circle cx="165" cy="-75" r="3"/><circle cx="165" cy="-45" r="3"/><circle cx="165" cy="-15" r="3"/><circle cx="165" cy="15" r="3"/><circle cx="165" cy="45" r="3"/><circle cx="165" cy="75" r="3"/><circle cx="165" cy="105" r="3"/><circle cx="165" cy="135" r="3"/><circle cx="165" cy="165" r="3"/><circle cx="165" cy="195" r="3"/><circle cx="195" cy="-195" r="3"/><circle cx="195" cy="-165" r="3"/><circle cx="195" cy="-135" r="3"/><circle cx="195" cy="-105" r="3"/><circle cx="195" cy="-75" r="3"/><circle cx="195" cy="-45" r="3"/><circle cx="195" cy="-15" r="3"/><circle cx="195" cy="15" r="3"/><circle cx="195" cy="45" r="3"/><circle cx="195" cy="75" r="3"/><circle cx="195" cy="105" r="3"/><circle cx="195" cy="135" r="3"/><circle cx="195" cy="165" r="3"/><circle cx="195" cy="195" r="3"/></g><g fill="none" stroke="#fff" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"><path d="M-98 -52l-52 52 52 52M98 -52l52 52-52 52"/></g><path d="M0 -84c-58-36-45-78-18-78 10 0 16 7 18 13 2-6 8-13 18-13 27 0 40 42-18 78z" fill="#ff7eb0"/><text x="0" y="142" fill="#fff" font-size="46" font-weight="700" letter-spacing="-2.8" text-anchor="middle">acm &amp; acm-w</text></svg>
-              </div></div>
+        <article class="card" style="--accent: #0f7fb5" data-album="acm" data-name="UPES ACM &amp; ACM-W">
+          <div class="hang"><div class="badge">
+            <div class="strap" aria-hidden="true"><span>ruhani</span></div>
+            <div class="clip" aria-hidden="true"></div>
+            <div class="pass">
+              <div class="pass-head" aria-hidden="true"><span>access pass</span><svg viewBox="0 0 34 26"><use href="#chip"/></svg></div>
+              <div class="pass-photo"><div class="pass-logo pass-logo--acm"><img src="images/acm.png" alt="ACM logo: Association for Computing Machinery"></div></div>
+              <p class="pass-name">UPES ACM &amp; ACM-W</p>
+              <p class="pass-meta"><span class="photo-count">see photos</span></p>
+              <div class="pass-code" aria-hidden="true"><i></i><span>0x05</span></div>
             </div>
-          </div>
-          <div class="card-info">
-            <p>UPES ACM &amp; ACM-W</p>
-            <ul><li>See photos</li></ul>
-          </div>
+          </div></div>
           <button class="card-open" type="button" aria-label="UPES ACM &amp; ACM-W: see photos"></button>
         </article>
       </div>
       <div class="shelf" id="projects">
         <h2 class="shelf-title">projects</h2>
-        <article class="card" data-cursor="Case study in progress!">
-          <div class="card-move">
-            <div class="case">
-              <svg class="case-body" aria-hidden="true"><use href="#cd-case"/></svg>
-              <svg class="case-hub" aria-hidden="true"><use href="#cd-hub"/></svg>
-              <div class="disc"><div class="disc-art">
-                <!-- To use your own picture, replace this svg with <img src="images/project-1.jpg" alt="..."> -->
-                <svg viewBox="-204 -204 408 408" role="img" aria-label="Project 01"><circle r="204" fill="url(#cd-red)"/><g fill="none" stroke="#ffd9c7" stroke-width="13"><path d="M-34 -118v-22a34 34 0 0 1 68 0v22"/></g><rect x="-52" y="-122" width="104" height="58" rx="12" fill="#ffd9c7"/><rect x="-204" y="-204" width="408" height="408" fill="url(#halftone)"/><circle r="59" fill="none" stroke="#160403" stroke-width="16"/><text x="0" y="136" fill="#fff" font-size="56" font-weight="700" letter-spacing="-3.4" text-anchor="middle">project 01</text></svg>
-              </div></div>
+        <!-- When project 1 is ready: replace the lock (the div pass-logo) with <img src="images/project-1.jpg" alt="..."> and remove data-cursor -->
+        <article class="card" style="--accent: #3d4452" data-cursor="Case study in progress!">
+          <div class="hang"><div class="badge">
+            <div class="strap" aria-hidden="true"><span>ruhani</span></div>
+            <div class="clip" aria-hidden="true"></div>
+            <div class="pass">
+              <div class="pass-head" aria-hidden="true"><span>restricted</span><svg viewBox="0 0 34 26"><use href="#chip"/></svg></div>
+              <div class="pass-photo"><div class="pass-logo pass-logo--lock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V7.500a5 5 0 0 1 10 0V11M5 11h14v10H5zM12 15v2.500"/></svg></div></div>
+              <p class="pass-name">Short description of project 01</p>
+              <p class="pass-meta">tag one / tag two</p>
+              <div class="pass-code" aria-hidden="true"><i></i><span>0x11</span></div>
             </div>
-          </div>
-          <div class="card-info">
-            <p>Short description of project 01</p>
-            <ul><li>Tag one</li><li>Tag two</li></ul>
-          </div>
+          </div></div>
         </article>
-        <article class="card" data-cursor="Case study in progress!">
-          <div class="card-move">
-            <div class="case">
-              <svg class="case-body" aria-hidden="true"><use href="#cd-case"/></svg>
-              <svg class="case-hub" aria-hidden="true"><use href="#cd-hub"/></svg>
-              <div class="disc"><div class="disc-art">
-                <!-- To use your own picture, replace this svg with <img src="images/project-2.jpg" alt="..."> -->
-                <svg viewBox="-204 -204 408 408" role="img" aria-label="Project 02"><circle r="204" fill="#5b4a30"/><g fill="none" stroke="#d9cf8f" stroke-width="7" stroke-linecap="round"><path d="M-87.1 -12.2A88 88 0 0 1 76.2 -44.0" stroke="#d9cf8f" stroke-width="7"/><path d="M-104.8 26.1A108 108 0 1 1 107.4 -11.3" stroke="#d9cf8f" stroke-width="7"/><path d="M-120.3 -43.8A128 128 0 0 1 125.2 26.6" stroke="#d9cf8f" stroke-width="7"/><path d="M-147.2 15.5A148 148 0 0 1 135.2 -60.2" stroke="#d9cf8f" stroke-width="7"/><path d="M-164.3 -34.9A168 168 0 0 1 167.6 11.7" stroke="#d9cf8f" stroke-width="7"/><path d="M-162.8 -94.0A188 188 0 0 1 178.8 -58.1" stroke="#d9cf8f" stroke-width="7"/></g><rect x="-204" y="-204" width="408" height="408" fill="url(#halftone)"/><circle r="59" fill="none" stroke="#eef0a0" stroke-width="16"/><text x="0" y="140" fill="#eef0a0" font-size="56" font-weight="700" letter-spacing="-3.4" text-anchor="middle">project 02</text></svg>
-              </div></div>
+        <!-- When project 2 is ready: replace the lock (the div pass-logo) with <img src="images/project-2.jpg" alt="..."> and remove data-cursor -->
+        <article class="card" style="--accent: #3d4452" data-cursor="Case study in progress!">
+          <div class="hang"><div class="badge">
+            <div class="strap" aria-hidden="true"><span>ruhani</span></div>
+            <div class="clip" aria-hidden="true"></div>
+            <div class="pass">
+              <div class="pass-head" aria-hidden="true"><span>restricted</span><svg viewBox="0 0 34 26"><use href="#chip"/></svg></div>
+              <div class="pass-photo"><div class="pass-logo pass-logo--lock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V7.500a5 5 0 0 1 10 0V11M5 11h14v10H5zM12 15v2.500"/></svg></div></div>
+              <p class="pass-name">Short description of project 02</p>
+              <p class="pass-meta">tag one / tag two</p>
+              <div class="pass-code" aria-hidden="true"><i></i><span>0x12</span></div>
             </div>
-          </div>
-          <div class="card-info">
-            <p>Short description of project 02</p>
-            <ul><li>Tag one</li><li>Tag two</li></ul>
-          </div>
+          </div></div>
         </article>
-        <article class="card" data-cursor="Case study in progress!">
-          <div class="card-move">
-            <div class="case">
-              <svg class="case-body" aria-hidden="true"><use href="#cd-case"/></svg>
-              <svg class="case-hub" aria-hidden="true"><use href="#cd-hub"/></svg>
-              <div class="disc"><div class="disc-art">
-                <!-- To use your own picture, replace this svg with <img src="images/project-3.jpg" alt="..."> -->
-                <svg viewBox="-204 -204 408 408" role="img" aria-label="Project 03"><circle r="204" fill="#0f7a55"/><path d="M0 -176C30 -156 62 -148 92 -148C94 -112 84 -84 62 -62H-62C-84 -84 -94 -112 -92 -148C-62 -148 -30 -156 0 -176Z" fill="#c9f7dd"/><path d="M-34 -112L-8 -88L38 -134" fill="none" stroke="#0f7a55" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><g fill="none" stroke="#c9f7dd" stroke-width="7" stroke-linecap="round" stroke-dasharray="26 15"><path d="M-182 -40A186 186 0 0 0 -160 95"/><path d="M182 -40A186 186 0 0 1 160 95"/><path d="M-146 -44A152 152 0 0 0 -132 76"/><path d="M146 -44A152 152 0 0 1 132 76"/></g><rect x="-204" y="-204" width="408" height="408" fill="url(#halftone)"/><circle r="59" fill="none" stroke="#c9f7dd" stroke-width="16"/><text x="0" y="140" fill="#fff" font-size="56" font-weight="700" letter-spacing="-3.4" text-anchor="middle">project 03</text></svg>
-              </div></div>
+        <!-- When project 3 is ready: replace the lock (the div pass-logo) with <img src="images/project-3.jpg" alt="..."> and remove data-cursor -->
+        <article class="card" style="--accent: #3d4452" data-cursor="Case study in progress!">
+          <div class="hang"><div class="badge">
+            <div class="strap" aria-hidden="true"><span>ruhani</span></div>
+            <div class="clip" aria-hidden="true"></div>
+            <div class="pass">
+              <div class="pass-head" aria-hidden="true"><span>restricted</span><svg viewBox="0 0 34 26"><use href="#chip"/></svg></div>
+              <div class="pass-photo"><div class="pass-logo pass-logo--lock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V7.500a5 5 0 0 1 10 0V11M5 11h14v10H5zM12 15v2.500"/></svg></div></div>
+              <p class="pass-name">Short description of project 03</p>
+              <p class="pass-meta">tag one / tag two</p>
+              <div class="pass-code" aria-hidden="true"><i></i><span>0x13</span></div>
             </div>
-          </div>
-          <div class="card-info">
-            <p>Short description of project 03</p>
-            <ul><li>Tag one</li><li>Tag two</li></ul>
-          </div>
+          </div></div>
         </article>
       </div>
     </section>
@@ -298,7 +281,7 @@
     <p class="name"><span class="r-gap">r</span>uhani khu<span class="r-gap-a">r</span>ana</p>
   </main>
 
-  <!-- A CD opened: its photos, one at a time -->
+  <!-- A badge opened: its photos, one at a time -->
   <dialog class="album" aria-label="Photos">
     <button class="round-button album-close" type="button" aria-label="Close photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <button class="round-button album-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -309,6 +292,6 @@
 
   <div class="cursor" aria-hidden="true"><span class="cursor-note"></span></div>
 
-  <script src="script.js?v=72"></script>
+  <script src="script.js?v=90"></script>
 </body>
 </html>
