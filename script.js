@@ -257,6 +257,7 @@ const ALBUMS = {
     "images/gallery/upes/srijan-prabhaar-2025.jpg",
     "images/gallery/upes/enabler-mentor-changemaker-badges.jpg",
     "images/gallery/upes/ruhani-by-the-solar-tree.jpg",
+    "images/gallery/upes/on-stage-at-mac-auditorium.jpg",
   ],
   acm: [
     "images/gallery/acm/on-campus.jpg",
